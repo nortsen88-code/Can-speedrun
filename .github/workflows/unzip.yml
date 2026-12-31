@@ -1,0 +1,32 @@
+
+name: Extract Game ZIP
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'cancer-speedrun-m1.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          mkdir -p .
+          unzip -o cancer-speedrun-m1.zip -d .
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cancer-speedrun/
+          git diff --cached --quiet || git commit -m "Extract Cancer Speedrun game files"
+          git push
